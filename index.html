@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>トークテーマガチャ</title>
+<link rel="stylesheet" href="style.css">
+<script defer src='topics.js'></script>
+<script defer src='script.js'></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="#53bcae" d="M21 12h10q8 0 8 9t-6 9v5l-7-5h-5q-8 0-8-9t8-9"/><path fill="#ff746c" stroke="#fffaf2" stroke-width="2" d="M12 1h8q11 0 11 11T20 23h-5l-9 6v-7Q1 20 1 12T12 1"/><path stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-dasharray=".1 6" d="M9.5 12h14"/></svg>Talk Gacha</div>
+<button id="reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>リセット</button>
+</header>
+<main>
+<h1>トークテーマ<span>ガチャ</span></h1>
+<p class="sub">朝会や雑談に、ちょっと楽しい話のタネ。</p>
+<label class="picker">カテゴリー
+  <select id="category"><option value="ALL">すべて</option></select>
+</label>
+<svg class="machine" viewBox="0 0 400 310" aria-hidden="true">
+<defs>
+<clipPath id="glass"><circle cx="200" cy="116" r="91"/></clipPath>
+<g id="ball" stroke="#513e49" stroke-width="3.5">
+<circle r="29" fill="#fffaf3"/>
+<path fill="currentColor" d="M-29 0a29 29 0 0 1 58 0Z"/>
+<path d="M-18-11q3-6 10-8" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<path id="star" d="M0-18Q3-3 15 0Q3 3 0 18Q-3 3-15 0Q-3-3 0-18" stroke-linejoin="round" stroke-width="3" stroke="currentColor" fill="currentColor"/>
+</defs>
+<ellipse cx="200" cy="293" rx="119" ry="10" fill="#f3e2cf"/>
+<use href="#star" x="69" y="93" color="#ffc54c"/>
+<use href="#star" transform="translate(321 168) scale(.78)" color="#ff958b"/>
+<use href="#star" transform="translate(91 211) scale(.6)" color="#59cbbb"/>
+<g fill="none" stroke-linecap="round" stroke-width="7"><path stroke="#68cabe" d="M308 66l14-14m-26-2 4-14m21 44 16-3"/><path stroke="#ff9989" d="M66 154l-13-6m13 24-17 4"/></g>
+<circle cx="345" cy="223" r="6" fill="#ffce60"/><circle cx="99" cy="42" r="5" fill="#beb1ee"/>
+<g stroke="#513e49" stroke-width="5" stroke-linejoin="round">
+<circle cx="200" cy="116" r="95" fill="#dcf6f7"/>
+<g clip-path="url(#glass)">
+<g class="balls">
+<use href="#ball" transform="translate(167 95) rotate(25)" color="#ff938b"/>
+<use href="#ball" transform="translate(223 80) rotate(-26)" color="#ffda70"/>
+<use href="#ball" transform="translate(267 112) rotate(32)" color="#b9a2ef"/>
+<use href="#ball" transform="translate(131 133) rotate(-39)" color="#89caff"/>
+<use href="#ball" transform="translate(209 136) rotate(15)" color="#78dfc7"/>
+<use href="#ball" transform="translate(165 161) rotate(-15)" color="#ffd360"/>
+<use href="#ball" transform="translate(250 166) rotate(-31)" color="#ff8f88"/>
+<use href="#ball" transform="translate(205 190) rotate(32)" color="#bea4f7"/>
+</g></g>
+<path d="M130 83q9-19 30-32m14-6 3-1" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<path d="M157 31q0-22 43-22t43 22Z" fill="#ff9790"/>
+<path d="M128 184h144l14 93q2 14-13 14H127q-15 0-13-14Z" fill="#ff9089"/>
+<path d="M118 273q0 10 11 10h142q11 0 11-10" fill="none" stroke="#f47371" stroke-width="10"/>
+<rect x="120" y="174" width="160" height="20" rx="10" fill="#ffb2a7"/>
+<circle cx="200" cy="240" r="34" fill="#fff7e4"/>
+<g class="dial"><rect x="174" y="231" width="52" height="18" rx="8" fill="#ffd665" stroke-width="4"/></g>
+<path d="M143 221v6m114-6v6" stroke-width="7" stroke-linecap="round"/>
+<path stroke="#ffcebc" stroke-width="8" stroke-linecap="round" d="M135 239h9m112 0h9"/>
+</g></svg>
+<section aria-live="polite" aria-atomic="true"><div id="topic">どんなお題が出るかな？</div></section>
+<button id="draw"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><g transform="rotate(-32 13 13)"><circle cx="13" cy="13" r="10.5"/><path d="M3 13h20M7 10q1-3 5-4"/></g></svg><span>ガチャを引く</span></button>
+<div class="count">残り <strong id="left">300</strong> / <span id="total">300</span> 問</div>
+<p id="hint" role="status"></p>
+<p id="warning" role="alert"></p>
+</main>
+</body>
+</html>
+
